@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Happy Birthday Mom!</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #ffe6f0, #ffb3d9);
+            font-family: 'Comic Sans MS', cursive;
+            color: #333;
+            text-align: center;
+            padding-top: 50px;
+            overflow-x: hidden;
+            height: 100vh;
+        }
+
+        h1 {
+            font-size: 3em;
+            color: #e60073;
+            animation: pop 1s infinite alternate;
+        }
+
+        @keyframes pop {
+            from { transform: scale(1); }
+            to { transform: scale(1.05); }
+        }
+
+        img {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            border: 6px solid #e60073;
+            margin-top: 20px;
+        }
+
+        p {
+            font-size: 1.3em;
+            margin-top: 20px;
+            color: #5a005a;
+        }
+
+        button {
+            background-color: #ff66b3;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 20px;
+            font-size: 1em;
+            cursor: pointer;
+            margin-top: 30px;
+        }
+
+        button:hover {
+            background-color: #ff3385;
+        }
+
+        #message {
+            display: none;
+            margin-top: 30px;
+            color: #e60073;
+            font-size: 1.6em;
+        }
+
+        .balloon {
+            position: absolute;
+            bottom: -150px;
+            width: 60px;
+            height: 80px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #fff, #ff66b3);
+            animation: floatUp 6s ease-in infinite;
+            opacity: 0.9;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-110vh); opacity: 0; }
+        }
+
+        .string {
+            position: absolute;
+            width: 2px;
+            height: 60px;
+            background: #999;
+            left: 50%;
+            bottom: -60px;
+        }
+    </style>
+</head>
+<body>
+<h1>🎉 Happy Birthday Pavani! 🎂</h1>
+
+<img src="mom.jpg" alt="Mom's Photo">
+
+<p>Mahankaali...You may not make every day brighter but most of the days you do just by being you.<br>
+    Wishing you full of smiles, love, and laughter for the rest of your lives....kasstha adi maa lives lo kudaa vundaalani koruko...hehe💕</p>
+
+<!-- type="button" prevents page reload -->
+<button type="button" onclick="showSurprise()">Click for Surprise 🎈</button>
+
+<h2 id="message">💌 Love you but not always..Mom!...hehe. You’re the best and weirdest thing in my life...Haha 💌</h2>
+
+<script>
+    function showSurprise() {
+        document.getElementById('message').style.display = 'block';
+        startBalloons();
+    }
+
+    function startBalloons() {
+        for (let i = 0; i < 20; i++) {
+            const balloon = document.createElement('div');
+            balloon.classList.add('balloon');
+            balloon.style.left = Math.random() * window.innerWidth + 'px';
+            balloon.style.background = `hsl(${Math.random() * 360}, 80%, 70%)`;
+            balloon.style.animationDuration = 4 + Math.random() * 3 + 's';
+
+            const string = document.createElement('div');
+            string.classList.add('string');
+            balloon.appendChild(string);
+
+            document.body.appendChild(balloon);
+            setTimeout(() => balloon.remove(), 7000);
+        }
+    }
+</script>
+</body>
+</html>
